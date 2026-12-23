@@ -1,9 +1,12 @@
-ALONE-OPTIMIZER V6
-1. Extraia todos os arquivos deste ZIP.
-2. Envie os 5 arquivos para a raiz do repositório GitHub Pages, substituindo os arquivos com os mesmos nomes.
-3. Faça Commit changes e aguarde o GitHub Pages publicar.
-4. Abra o site com ?v=6 no final do endereço para evitar cache antigo.
+ALONE-OPTIMIZER V7
+Arquivos para colocar na raiz do repositório GitHub Pages:
+index.html
+manifest.webmanifest
+sw.js
+icon-192.png
+icon-512.png
 
-Arquivos: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
+Substitua os arquivos antigos com os mesmos nomes e faça Commit changes.
+Depois abra https://alonefov771-star.github.io/alone-optimizer/?v=7
 
-Limites: uma página web não pode controlar a RAM/CPU/GPU do iPhone, forçar FPS, alterar o ping do servidor ou modificar o Free Fire. As ferramentas executam ações reais dentro do navegador, salvam dados localmente e orientam o uso dos ajustes oficiais.
+IMPORTANTE: as barras de progresso e mensagens de ativação são SIMULAÇÕES VISUAIS. Uma página web não consegue forçar FPS do Free Fire, limpar RAM do iPhone, controlar CPU/GPU, reduzir diretamente o ping ou alterar o sistema. A sensibilidade e o histórico são salvos localmente no aparelho.
