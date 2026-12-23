@@ -1,6 +1,9 @@
-ALONE-OPTIMIZER
+ALONE-OPTIMIZER V6
+1. Extraia todos os arquivos deste ZIP.
+2. Envie os 5 arquivos para a raiz do repositório GitHub Pages, substituindo os arquivos com os mesmos nomes.
+3. Faça Commit changes e aguarde o GitHub Pages publicar.
+4. Abra o site com ?v=6 no final do endereço para evitar cache antigo.
 
-Envie TODOS estes arquivos para a raiz do repositório GitHub, substituindo os arquivos antigos quando solicitado:
-index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, logo-alone-optimizer.png e LEIA-ME.txt.
+Arquivos: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
 
-Não renomeie os arquivos. Depois confirme as alterações (Commit changes) e aguarde a publicação do GitHub Pages.
+Limites: uma página web não pode controlar a RAM/CPU/GPU do iPhone, forçar FPS, alterar o ping do servidor ou modificar o Free Fire. As ferramentas executam ações reais dentro do navegador, salvam dados localmente e orientam o uso dos ajustes oficiais.

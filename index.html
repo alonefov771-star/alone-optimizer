@@ -2,69 +2,97 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090611">
-<meta name="description" content="ALONE-OPTIMIZER — painel gamer de dicas e ajustes.">
+<meta name="description" content="ALONE-OPTIMIZER: ferramentas, guias e configurações para celular e Free Fire.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <title>ALONE-OPTIMIZER</title>
 <style>
-:root{--bg:#08060e;--panel:#151020;--purple:#a855f7;--pink:#d946ef;--muted:#b8a9c9;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#42106c 0,transparent 48%),var(--bg);color:var(--white);font-family:Arial,sans-serif}
-header{padding:22px 18px 12px;text-align:center}.brand{font-weight:1000;letter-spacing:2px;font-size:clamp(25px,7vw,42px);text-shadow:0 0 18px #a855f7}.brand span{color:#c084fc}
-.logo{width:116px;height:116px;object-fit:cover;border-radius:24px;border:2px solid #a855f7;box-shadow:0 0 28px #8b2be8;margin-bottom:10px}
-nav{display:flex;gap:8px;overflow:auto;padding:12px;position:sticky;top:0;background:#090611ed;z-index:2}
-nav a{color:#eee;text-decoration:none;white-space:nowrap;padding:10px 13px;border:1px solid #4c2870;border-radius:12px;font-size:13px}
-main{max-width:850px;margin:auto;padding:12px}.hero,.card{background:linear-gradient(145deg,#1c102b,#100c19);border:1px solid #552a7d;border-radius:20px;padding:22px;margin:12px 0;box-shadow:0 8px 28px #0008}
-h1{font-size:clamp(28px,7vw,48px);line-height:1.05;margin:8px 0 12px}h2{color:#d8b4fe;margin-top:0}.accent{color:#c084fc}.muted{color:var(--muted);line-height:1.55}
-.btn{display:inline-block;background:linear-gradient(90deg,#7e22ce,#c026d3);padding:12px 16px;border-radius:12px;color:white;text-decoration:none;font-weight:bold;border:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.item{background:#0c0913;border:1px solid #39204e;border-radius:14px;padding:14px;margin:9px 0}
-label{display:block;color:#d8b4fe;margin:12px 0 6px}input{width:100%;padding:12px;border-radius:10px;background:#08060e;color:white;border:1px solid #7141a0}
-footer{text-align:center;color:#8f7da3;padding:30px 12px;font-size:12px}
+:root{--bg:#090611;--panel:#151020;--panel2:#1d142b;--purple:#9b4dff;--pink:#d34cff;--text:#f7f0ff;--muted:#b7a9c8;--line:#38264e;--good:#55e6a5;--warn:#ffc66d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#241039 0,#090611 55%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px 15px;text-align:center;border-bottom:1px solid var(--line);background:#090611d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-weight:1000;font-size:clamp(23px,6vw,34px);letter-spacing:1px;text-shadow:0 0 18px #a94aff}.logo span{color:#c77aff}
+.sub{font-size:12px;color:var(--muted);margin-top:4px}
+main{max-width:850px;margin:auto;padding:16px 13px 90px}
+.hero{background:linear-gradient(135deg,#25113c,#120c1d);border:1px solid #7041a0;border-radius:20px;padding:18px;margin:8px 0 16px;box-shadow:0 10px 35px #0008}
+.hero h1{font-size:22px;margin:0 0 7px}.hero p{color:var(--muted);font-size:13px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button,.btn{border:1px solid #58327b;background:linear-gradient(145deg,#26143b,#171020);color:var(--text);border-radius:14px;padding:14px 12px;font-weight:750;font-size:14px;min-height:58px;cursor:pointer;text-align:left;box-shadow:0 5px 15px #0004}
+button:active{transform:scale(.98)}button .emoji{font-size:21px;display:block;margin-bottom:5px}button small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.primary{background:linear-gradient(135deg,#9b4dff,#6b2ac4);border-color:#c18aff;text-align:center}
+section.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+section.panel.active{display:block}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:16px 0 8px}
+p,li{line-height:1.5;color:#e4d9ef;font-size:14px}.muted{color:var(--muted)}.note{padding:11px;border-radius:12px;background:#241a30;border:1px solid var(--line);font-size:13px;color:#d8c9e8;margin:10px 0}
+.action{display:inline-block;width:100%;text-align:center;margin:7px 0;padding:12px;border-radius:12px;background:#28163c;border:1px solid #7744a8;color:white;font-weight:700;text-decoration:none}
+input,select{width:100%;padding:12px;background:#0d0915;border:1px solid #65418a;border-radius:10px;color:white;margin:6px 0 12px;font-size:15px}
+label{font-size:13px;color:#d7c5e8}.check{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #30223e}.check input{width:auto;margin:3px 0}.check span{font-size:14px}
+.progress{height:9px;background:#2a2034;border-radius:9px;overflow:hidden;margin:10px 0}.progress b{display:block;height:100%;background:linear-gradient(90deg,#8740e8,#df5cff);width:0}
+.stat{font-size:25px;font-weight:900;color:#d8a6ff}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1;text-align:center;min-width:120px}
+footer{text-align:center;color:#8f819f;font-size:11px;padding:18px}
+.back{background:none;border:0;padding:4px 0;color:#d6a7ff;min-height:0;box-shadow:none}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header>
-<img class="logo" src="logo-alone-optimizer.png" alt="Logo ALONE-OPTIMIZER">
-<div class="brand">ALONE<span>-OPTIMIZER</span></div>
-<p class="muted">SEU DESEMPENHO. SEU CONTROLE.</p>
-</header>
-<nav>
-<a href="#inicio">Início</a><a href="#otimizacoes">Otimizações</a><a href="#fps">FPS</a><a href="#sensi">Sensi</a><a href="#vip">VIP</a>
-</nav>
+<header><div class="logo">ALONE<span>-OPTIMIZER</span></div><div class="sub">PAINEL DE FERRAMENTAS • VERSÃO 6</div></header>
 <main>
-<section class="hero" id="inicio">
-<p class="accent"><b>PAINEL GAMER ALONE</b></p>
-<h1>JOGUE NO SEU <span class="accent">MELHOR NÍVEL.</span></h1>
-<p class="muted">Dicas práticas para organizar seu celular, melhorar a experiência de jogo e configurar seus controles.</p>
-<a class="btn" href="#otimizacoes">COMEÇAR AGORA</a>
-</section>
-<section class="card" id="otimizacoes">
-<h2>Otimizações</h2><p class="muted">Checklist para preparar seu aparelho antes de jogar.</p>
-<div class="grid">
-<div class="item"><b>Feche apps desnecessários</b><p class="muted">Encerre aplicativos que não estiver usando.</p></div>
-<div class="item"><b>Confira o armazenamento</b><p class="muted">Mantenha espaço livre para o sistema funcionar bem.</p></div>
-<div class="item"><b>Cuide da temperatura</b><p class="muted">Evite jogar com o aparelho superaquecido.</p></div>
-<div class="item"><b>Conexão estável</b><p class="muted">Prefira uma rede confiável e fique perto do roteador.</p></div>
+<div class="hero"><h1>Seu painel de otimização</h1><p>Ferramentas práticas, configurações e guias para melhorar sua experiência no celular e nos jogos.</p><button class="primary" id="installBtn" style="width:100%;text-align:center">⬇ INSTALAR ALONE-OPTIMIZER</button></div>
+<div class="grid" id="home">
+<button data-open="opt"><span class="emoji">⚡</span>Otimizar celular<small>Checklist de desempenho</small></button>
+<button data-open="lag"><span class="emoji">🚀</span>Remover lag<small>Diagnóstico e ajustes</small></button>
+<button data-open="cool"><span class="emoji">❄️</span>Resfriar celular<small>Reduzir aquecimento</small></button>
+<button data-open="ping"><span class="emoji">📶</span>Melhorar ping<small>Teste e diagnóstico de rede</small></button>
+<button data-open="repair"><span class="emoji">🛠️</span>Reparar sistema<small>Verificações guiadas</small></button>
+<button data-open="clean"><span class="emoji">🧹</span>Limpeza<small>Armazenamento e espaço</small></button>
+<button data-open="fps"><span class="emoji">🎮</span>FPS / Fluidez<small>Configurações de jogo</small></button>
+<button data-open="ff"><span class="emoji">🔥</span>Free Fire<small>Guia de ajustes</small></button>
+<button data-open="sensi"><span class="emoji">🎯</span>Sensi<small>Salvar e copiar sensibilidade</small></button>
+<button data-open="account"><span class="emoji">👤</span>Entrar / Conta<small>Perfil local do painel</small></button>
+<button data-open="vip"><span class="emoji">👑</span>VIP / Premium<small>Área demonstrativa</small></button>
+<button data-open="about"><span class="emoji">ℹ️</span>Sobre / Suporte<small>Limites e ajuda</small></button>
 </div>
-</section>
-<section class="card" id="fps">
-<h2>FPS & Fluidez</h2><p class="muted">Escolha uma referência compatível com seu aparelho e com as opções do próprio jogo.</p>
-<div class="grid"><div class="item">60 FPS</div><div class="item">90 FPS</div><div class="item">120 FPS</div><div class="item">144 / 240 FPS</div></div>
-<p class="muted">Este painel não desbloqueia FPS nem altera limitações de hardware. A taxa disponível depende do celular e do jogo.</p>
-</section>
-<section class="card" id="sensi">
-<h2>Central de Sensi</h2><p class="muted">Anote suas configurações e ajuste aos poucos conforme sua preferência.</p>
-<label for="geral">Geral</label><input id="geral" type="number" min="0" max="300" placeholder="Digite seu valor">
-<label for="mira">Mira</label><input id="mira" type="number" min="0" max="300" placeholder="Digite seu valor">
-<label for="red">Red Dot</label><input id="red" type="number" min="0" max="300" placeholder="Digite seu valor">
-</section>
-<section class="card" id="vip">
-<h2>Área <span class="accent">VIP</span></h2><p class="muted">Espaço reservado para novidades e conteúdos exclusivos da comunidade ALONE.</p><div class="item"><b>ALONE-OPTIMIZER</b><p class="muted">Área demonstrativa. Nenhum plano ou pagamento está sendo oferecido neste momento.</p></div>
-</section>
-</main>
-<footer>© ALONE-OPTIMIZER · Projeto independente</footer>
+
+<section class="panel" id="opt"><button class="back" data-home>← Voltar</button><h2>⚡ Otimizar celular</h2><p>Marque cada etapa conforme concluir. O progresso fica salvo neste aparelho.</p><div id="optList"></div><div class="progress"><b id="optBar"></b></div><div class="muted" id="optCount">0% concluído</div><button class="action" id="optReset">Reiniciar checklist</button></section>
+<section class="panel" id="lag"><button class="back" data-home>← Voltar</button><h2>🚀 Diagnóstico de lag</h2><p>Faça estas verificações para identificar o que pode estar causando travamentos.</p><div id="lagList"></div><button class="action" id="lagTips">Mostrar recomendações</button><div id="lagResult" class="note" hidden></div></section>
+<section class="panel" id="cool"><button class="back" data-home>← Voltar</button><h2>❄️ Resfriar celular</h2><p>Escolha o que está acontecendo:</p><select id="heat"><option value="game">Esquenta durante jogos</option><option value="charge">Esquenta carregando</option><option value="idle">Esquenta mesmo parado</option></select><button class="action" id="heatAdvice">Ver orientação</button><div id="heatResult" class="note" hidden></div><div class="note">Não coloque o aparelho na geladeira, freezer ou água. Se estiver quente demais, pare de usar e desconecte o carregador.</div></section>
+<section class="panel" id="ping"><button class="back" data-home>← Voltar</button><h2>📶 Teste de conexão</h2><p>O navegador pode verificar conectividade básica, mas não mede o ping real do servidor do Free Fire.</p><div class="stat" id="netState">—</div><div class="muted" id="netInfo">Toque para verificar o estado da conexão.</div><button class="action" id="netTest">Verificar conexão</button><h3>Melhorias possíveis</h3><ul><li>Use uma rede Wi-Fi estável ou teste seus dados móveis.</li><li>Fique próximo ao roteador e evite downloads simultâneos.</li><li>Desative VPN, se estiver usando e não precisar dela.</li><li>Reinicie o roteador se outros aparelhos também estiverem lentos.</li></ul></section>
+<section class="panel" id="repair"><button class="back" data-home>← Voltar</button><h2>🛠️ Reparar sistema</h2><p>Assistente de manutenção segura. Ele não altera arquivos internos do iOS.</p><div id="repairList"></div><button class="action" id="repairDone">Concluir verificação</button><div id="repairMsg" class="note" hidden></div></section>
+<section class="panel" id="clean"><button class="back" data-home>← Voltar</button><h2>🧹 Limpeza e armazenamento</h2><p>Abra os ajustes oficiais para conferir o espaço e remover itens que você não precisa.</p><a class="action" href="App-prefs:root=General&path= iPhoneStorage" id="iosStorage">Abrir armazenamento do iPhone</a><div class="note">Se o link não abrir no seu aparelho: Ajustes → Geral → Armazenamento do iPhone. Revise fotos, vídeos e apps antes de apagar. O painel não apaga seus arquivos.</div><button class="action" id="clearLocal">Apagar dados locais do painel</button><div id="clearMsg" class="muted"></div></section>
+<section class="panel" id="fps"><button class="back" data-home>← Voltar</button><h2>🎮 FPS / Fluidez</h2><p>Selecione o foco para receber um checklist prático.</p><select id="fpsGoal"><option value="stable">Mais estabilidade</option><option value="visual">Melhor visual</option><option value="battery">Menos aquecimento e consumo</option></select><button class="action" id="fpsAdvice">Aplicar guia recomendado</button><div id="fpsResult" class="note" hidden></div></section>
+<section class="panel" id="ff"><button class="back" data-home>← Voltar</button><h2>🔥 Ferramentas Free Fire</h2><p>Configurações recomendadas dentro do próprio jogo. Os nomes podem variar conforme a versão.</p><h3>Checklist</h3><div id="ffList"></div><div class="note">O painel não injeta arquivos, não modifica o jogo, não desbloqueia FPS oculto e não oferece vantagem automática. Use apenas opções oficiais do jogo.</div></section>
+<section class="panel" id="sensi"><button class="back" data-home>← Voltar</button><h2>🎯 Minha sensibilidade</h2><p>Salve seus valores neste aparelho e copie quando quiser.</p><div id="sensiFields"></div><button class="action" id="saveSensi">Salvar sensibilidade</button><button class="action" id="copySensi">Copiar valores</button><div id="sensiMsg" class="muted"></div></section>
+<section class="panel" id="account"><button class="back" data-home>← Voltar</button><h2>👤 Entrar no painel</h2><p>Crie um nome local para personalizar a tela. Não é uma conta online.</p><label>Seu apelido</label><input id="nickname" maxlength="24" placeholder="Digite seu apelido"><button class="action" id="saveNick">Salvar apelido</button><div id="nickMsg" class="muted"></div><button class="action" id="logout">Remover apelido salvo</button></section>
+<section class="panel" id="vip"><button class="back" data-home>← Voltar</button><h2>👑 Área VIP</h2><p>Espaço demonstrativo do ALONE-OPTIMIZER.</p><div class="note">Não existe cobrança nem assinatura ativa nesta versão. Não informe dados bancários ou senhas aqui.</div><button class="action" id="vipInfo">Ver recursos disponíveis</button><div id="vipMsg" class="muted"></div></section>
+<section class="panel" id="about"><button class="back" data-home>← Voltar</button><h2>ℹ️ Sobre o ALONE-OPTIMIZER</h2><p>Este painel oferece guias, checklists e configurações salvas localmente.</p><div class="note"><b>Limitações técnicas:</b> uma página web não pode limpar a RAM do iPhone, controlar CPU/GPU, alterar o ping do servidor, forçar FPS, mudar configurações internas do sistema ou modificar o Free Fire. Quando uma ação depende do iOS, o painel orienta você a usar os Ajustes oficiais.</div><p>Versão 6 • Identidade ALONE-OPTIMIZER</p></section>
+</main><footer>ALONE-OPTIMIZER • Use ferramentas e ajustes com segurança.</footer>
 <script>
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function openPanel(id){$('#home').style.display='none';$$('.panel').forEach(p=>p.classList.remove('active'));$('#'+id).classList.add('active');window.scrollTo(0,0)}
+function home(){$$('.panel').forEach(p=>p.classList.remove('active'));$('#home').style.display='grid';window.scrollTo(0,0)}
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.open)));$$('[data-home]').forEach(b=>b.addEventListener('click',home));
+const makeChecks=(id,items,key)=>{const root=$('#'+id);root.innerHTML='';items.forEach((t,i)=>{let lab=document.createElement('label');lab.className='check';let inp=document.createElement('input');inp.type='checkbox';inp.checked=localStorage.getItem(key+i)==='1';inp.addEventListener('change',()=>{localStorage.setItem(key+i,inp.checked?'1':'0');if(key==='opt')updateOpt()});let span=document.createElement('span');span.textContent=t;lab.append(inp,span);root.append(lab)})};
+const optItems=['Feche aplicativos que não está usando.','Reinicie o celular se estiver há muitos dias ligado.','Libere espaço removendo arquivos que não precisa.','Atualize o iOS e os aplicativos pela fonte oficial.','Ative o modo Foco/Não Perturbe durante a partida.','Evite jogar enquanto o aparelho carrega.'];
+makeChecks('optList',optItems,'opt');function updateOpt(){let n=$$('#optList input:checked').length,p=Math.round(n/optItems.length*100);$('#optBar').style.width=p+'%';$('#optCount').textContent=p+'% concluído ('+n+'/'+optItems.length+')'}updateOpt();
+$('#optReset').onclick=()=>{optItems.forEach((_,i)=>localStorage.removeItem('opt'+i));makeChecks('optList',optItems,'opt');updateOpt()};
+makeChecks('lagList',['O armazenamento não está quase cheio.','O modo de pouca energia está desligado durante o jogo, se necessário.','A conexão está estável.','O jogo e o sistema estão atualizados.','O aparelho não está superaquecido.'],'lag');
+$('#lagTips').onclick=()=>{$('#lagResult').hidden=false;$('#lagResult').textContent='Se o problema acontece só em um jogo, reduza os gráficos nas configurações oficiais do jogo. Se acontece em todos os apps, reinicie o aparelho e confira o armazenamento e as atualizações.'};
+$('#heatAdvice').onclick=()=>{let v=$('#heat').value;let t=v==='game'?'Reduza a qualidade gráfica, feche apps em segundo plano, retire a capa durante a partida se ela reter calor e faça pausas.':v==='charge'?'Evite jogos durante a carga. Use carregador e cabo certificados e deixe o aparelho em superfície ventilada.':'Feche apps, reinicie o aparelho e verifique atualizações. Se continuar aquecendo sem uso, procure o suporte técnico autorizado.';$('#heatResult').hidden=false;$('#heatResult').textContent=t};
+$('#netTest').onclick=()=>{let online=navigator.onLine;$('#netState').textContent=online?'Conectado':'Sem conexão';$('#netInfo').textContent=online?'O navegador informa que há conexão de rede. Isso não confirma baixa latência nem mede o ping do jogo.':'O aparelho informa que está offline. Verifique Wi-Fi ou dados móveis.'};
+makeChecks('repairList',['Reinicie o aparelho.','Confira se há atualização do iOS.','Confira se o app problemático está atualizado.','Verifique o espaço disponível.'],'repair');
+$('#repairDone').onclick=()=>{$('#repairMsg').hidden=false;$('#repairMsg').textContent='Verificação marcada. Se persistirem falhas do sistema, faça backup e procure o suporte oficial da Apple.'};
+$('#clearLocal').onclick=()=>{if(confirm('Apagar apenas as configurações e checklists salvos por este painel neste aparelho?')){['opt','lag','repair','sensi','nickname'].forEach(k=>Object.keys(localStorage).filter(x=>x.startsWith(k)).forEach(x=>localStorage.removeItem(x)));$('#clearMsg').textContent='Dados locais do painel apagados.'}};
+$('#fpsAdvice').onclick=()=>{let v=$('#fpsGoal').value,t=v==='stable'?'Priorize gráficos baixos ou suaves, feche apps desnecessários e mantenha o sistema atualizado.':v==='visual'?'Aumente os gráficos gradualmente nas opções do jogo e observe temperatura e estabilidade.':'Reduza brilho, use gráficos mais leves, evite jogar carregando e faça pausas para resfriar.';$('#fpsResult').hidden=false;$('#fpsResult').textContent=t+' O painel não consegue forçar FPS além do que o aparelho e o jogo oferecem.'};
+makeChecks('ffList',['Ajuste gráficos e taxa de quadros nas configurações do jogo.','Teste a sensibilidade no campo de treinamento.','Desative efeitos visuais que prejudiquem a estabilidade, se disponível.','Use uma conexão estável antes de entrar na partida.','Evite apps de terceiros que prometem vantagem ou modificação.'],'ff');
+const sensiNames=['Geral','Ponto vermelho','Mira 2x','Mira 4x','Mira AWM','Olhadinha'];const sf=$('#sensiFields');sensiNames.forEach((n,i)=>{let l=document.createElement('label');l.textContent=n;let x=document.createElement('input');x.type='number';x.min=0;x.max=200;x.id='s'+i;x.placeholder='0 a 200';x.value=localStorage.getItem('sensi'+i)||'';sf.append(l,x)});
+function sensiText(){return sensiNames.map((n,i)=>n+': '+($('#s'+i).value||'não definido')).join('\n')}
+$('#saveSensi').onclick=()=>{sensiNames.forEach((_,i)=>localStorage.setItem('sensi'+i,$('#s'+i).value));$('#sensiMsg').textContent='Sensibilidade salva neste aparelho.'};
+$('#copySensi').onclick=async()=>{try{await navigator.clipboard.writeText(sensiText());$('#sensiMsg').textContent='Valores copiados.'}catch(e){$('#sensiMsg').textContent=sensiText()+' (selecione e copie manualmente)'}};
+$('#saveNick').onclick=()=>{let n=$('#nickname').value.trim();if(!n){$('#nickMsg').textContent='Digite um apelido.';return}localStorage.setItem('aloneNick',n);$('#nickMsg').textContent='Apelido salvo: '+n};
+$('#nickname').value=localStorage.getItem('aloneNick')||'';$('#logout').onclick=()=>{localStorage.removeItem('aloneNick');$('#nickname').value='';$('#nickMsg').textContent='Apelido removido.'};
+$('#vipInfo').onclick=()=>$('#vipMsg').textContent='Recursos atuais: checklists, guias, teste básico de conectividade e salvamento de sensibilidade.';
+let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+$('#installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){alert('No Safari: toque em Compartilhar e depois em “Adicionar à Tela de Início”.')}else{alert('Se a instalação não aparecer, abra o menu do navegador e procure “Instalar app” ou “Adicionar à tela inicial”.')}};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
