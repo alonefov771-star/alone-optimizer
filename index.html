@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090611">
+<meta name="description" content="ALONE OPTIMIZER — painel de ferramentas e diagnóstico para celular.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ALONE OPTIMIZER</title>
+<style>
+:root{color-scheme:dark;--bg:#090611;--panel:#171020;--line:#38214c;--purple:#b85cff;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#241034 0,#090611 55%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:520px;margin:auto}.brand{text-align:center;padding:27px 0 20px}.brand b{font-size:29px;letter-spacing:4px;color:#d09aff}.brand small{display:block;color:#9b8aa8;letter-spacing:4px;font-size:10px;margin-top:8px}
+.panel{background:rgba(23,16,32,.94);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 12px 35px #0005}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted);font-size:12px}.eyebrow{font-size:10px;letter-spacing:2px;color:#bca2ce}
+.score{text-align:center;padding:12px 0}.score strong{display:block;font-size:52px;color:var(--purple);margin:8px}.track{height:7px;background:#352441;border-radius:20px;overflow:hidden}.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8135c4,#d08aff);transition:width .3s}
+button{border:1px solid #7541a0;background:#281638;color:#fff;border-radius:12px;padding:13px 14px;font-weight:700;font-size:12px;cursor:pointer}button:active{transform:scale(.98)}.primary{width:100%;border:0;background:linear-gradient(100deg,#762bb6,#b64cff);margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#21152e;border:1px solid #3c2850;border-radius:14px;padding:14px}.tile .ico{font-size:23px}.tile b{display:block;font-size:12px;margin:9px 0 5px}.tile p{font-size:11px;color:var(--muted);min-height:28px;margin:0 0 10px}.tile button{width:100%;padding:10px 7px}
+h2{font-size:14px;margin:0 0 13px}.metric{padding:11px 0;border-bottom:1px solid #30233a}.metric:last-child{border:0}
+.switch{width:44px;height:26px;appearance:none;background:#493954;border-radius:20px;position:relative;cursor:pointer}.switch:checked{background:#963bd0}.switch:before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:white;top:3px;left:3px;transition:.2s}.switch:checked:before{left:21px}
+.notice{font-size:11px;line-height:1.5;color:#c8b9d1;background:#24172f;padding:12px;border-radius:12px}
+#toast{font-size:12px;color:#c9a1ee;min-height:18px;margin-top:10px}
+footer{text-align:center;color:#786c82;font-size:10px;padding:22px 0}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><b>✦ ALONE</b><small>OPTIMIZER</small></header>
+<section class="panel">
+ <div class="row"><div><b>PAINEL DO DISPOSITIVO</b><div class="muted" id="status">Verificando conexão…</div></div><span id="online">●</span></div>
+ <div class="score"><span class="eyebrow">ÍNDICE DE DIAGNÓSTICO</span><strong id="score">—</strong><div class="track"><i id="bar"></i></div><p class="muted" id="scoreText">Execute o diagnóstico para consultar recursos disponíveis.</p></div>
+ <button class="primary" id="scan">⚡ EXECUTAR DIAGNÓSTICO</button><div id="toast" role="status"></div>
+</section>
+<section class="panel">
+ <h2>FERRAMENTAS</h2>
+ <div class="grid">
+  <div class="tile"><span class="ico">🎮</span><b>MODO FOCO GAMER</b><p>Ative um lembrete para preparar o celular para jogar.</p><button data-tool="game">ATIVAR</button></div>
+  <div class="tile"><span class="ico">🌐</span><b>REDE</b><p>Consulte o estado de conexão informado pelo navegador.</p><button data-tool="network">VERIFICAR</button></div>
+  <div class="tile"><span class="ico">💾</span><b>ARMAZENAMENTO</b><p>Veja a estimativa de espaço do site, quando suportada.</p><button data-tool="storage">CONSULTAR</button></div>
+  <div class="tile"><span class="ico">🔋</span><b>BATERIA</b><p>Veja dicas para economizar energia durante jogos.</p><button data-tool="battery">DICAS</button></div>
+ </div>
+</section>
+<section class="panel">
+ <h2>CONFIGURAÇÕES DO PAINEL</h2>
+ <div class="row metric"><span>Modo visual gamer</span><input class="switch" type="checkbox" id="gamer" checked></div>
+ <div class="row metric"><span>Reduzir animações</span><input class="switch" type="checkbox" id="motion"></div>
+ <div class="row metric"><span>Lembretes de preparação</span><input class="switch" type="checkbox" id="reminders" checked></div>
+</section>
+<section class="panel">
+ <h2>RELATÓRIO</h2><div id="report" class="muted">Nenhum diagnóstico realizado ainda.</div>
+</section>
+<div class="notice">Aviso: o iOS não permite que um site limpe a memória RAM, aumente FPS, altere a potência do processador ou otimize diretamente a rede e a bateria. Este painel oferece diagnóstico limitado do navegador e orientações seguras — não promete alterações que o sistema não permite.</div>
+<footer>ALONE OPTIMIZER · EDIÇÃO MOBILE<br>Ferramentas locais para iPhone</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function say(t){$('toast').textContent=t}
+function network(){return navigator.onLine?'Conectado à internet':'Sem conexão detectada'}
+async function diagnose(){
+ $('scan').disabled=true;$('scan').textContent='ANALISANDO…';
+ let details=[network()];
+ let points=0,total=2;
+ if(navigator.onLine)points++;
+ let storage='Não suportado pelo navegador';
+ if(navigator.storage&&navigator.storage.estimate){
+  try{const e=await navigator.storage.estimate();if(e.quota){storage=`${(e.usage/1048576).toFixed(1)} MB usados de ${(e.quota/1048576).toFixed(0)} MB estimados`;points++;total++;}else details.push('Armazenamento: estimativa indisponível')}catch{}
+ }
+ let conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ if(conn)details.push(`Tipo de rede: ${conn.effectiveType||conn.type||'não informado'}`);
+ else details.push('Detalhes avançados da rede não disponíveis no iPhone');
+ details.push('Armazenamento do site: '+storage);
+ const score=Math.round(points/total*100);
+ $('score').textContent=score+'%';$('bar').style.width=score+'%';
+ $('scoreText').textContent='Indicador de recursos disponíveis no navegador (não mede FPS ou potência).';
+ $('report').innerHTML=details.map(x=>'• '+x).join('<br>');
+ say('Diagnóstico concluído.');$('scan').disabled=false;$('scan').textContent='⚡ EXECUTAR DIAGNÓSTICO';
+}
+$('scan').addEventListener('click',diagnose);
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{
+ const actions={
+ game:()=>{say('Modo foco gamer selecionado. Ative Não Perturbe/Foco no iPhone e feche apps que não estiver usando.');},
+ network:()=>say(network()+(navigator.connection&&navigator.connection.effectiveType?' · '+navigator.connection.effectiveType:'')),
+ storage:async()=>{if(navigator.storage&&navigator.storage.estimate){try{let e=await navigator.storage.estimate();say(e.quota?`Uso estimado do site: ${(e.usage/1048576).toFixed(1)} MB.`:'Estimativa indisponível.')}catch{say('Não foi possível consultar o armazenamento.')}}else say('Seu navegador não oferece essa consulta.');},
+ battery:()=>say('Dica: reduza o brilho, use Wi‑Fi estável, ative o Foco e evite jogar enquanto carrega se o aparelho aquecer.')
+ };actions[b.dataset.tool]();
+}));
+$('gamer').addEventListener('change',e=>document.body.style.background=e.target.checked?'radial-gradient(ellipse at top,#241034 0,#090611 55%)':'#090611');
+$('motion').addEventListener('change',e=>document.documentElement.style.scrollBehavior=e.target.checked?'auto':'smooth');
+window.addEventListener('online',()=>{$('status').textContent=network();$('online').style.color='#65ed9b'});
+window.addEventListener('offline',()=>{$('status').textContent=network();$('online').style.color='#ff6b79'});
+$('status').textContent=network();$('online').style.color=navigator.onLine?'#65ed9b':'#ff6b79';
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
