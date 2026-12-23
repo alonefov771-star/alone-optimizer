@@ -1,9 +1,6 @@
-ALONE OPTIMIZER — VERSÃO COMPLETA
+ALONE-OPTIMIZER
 
-1. Extraia este ZIP.
-2. Envie TODOS os arquivos para a raiz do repositório GitHub.
-3. Confirme que os nomes permanecem exatamente: index.html, manifest.webmanifest, sw.js, icon-192.png e icon-512.png.
-4. Faça commit das alterações.
-5. O GitHub Pages atualizará o site automaticamente.
+Envie TODOS estes arquivos para a raiz do repositório GitHub, substituindo os arquivos antigos quando solicitado:
+index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, logo-alone-optimizer.png e LEIA-ME.txt.
 
-Atenção: esta é uma versão informativa/PWA. Ela não altera FPS, RAM, ping, CPU, GPU ou bateria do aparelho. A área VIP é demonstrativa e não recebe pagamentos.
+Não renomeie os arquivos. Depois confirme as alterações (Commit changes) e aguarde a publicação do GitHub Pages.

@@ -2,65 +2,69 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090610">
-<meta name="description" content="ALONE OPTIMIZER — painel gamer para Free Fire.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090611">
+<meta name="description" content="ALONE-OPTIMIZER — painel gamer de dicas e ajustes.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<title>ALONE OPTIMIZER</title>
+<title>ALONE-OPTIMIZER</title>
 <style>
-:root{--bg:#08050e;--panel:#130d20;--panel2:#1b1030;--purple:#9b4dff;--pink:#d04cff;--text:#f7f1ff;--muted:#b7a8c9;--line:#39234f;--green:#8cffc1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#35105c 0,transparent 43%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#090610eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:950;letter-spacing:1.5px;font-size:18px}.brand span{color:#c17aff}.tag{font-size:10px;color:var(--muted);letter-spacing:2px}
-nav{display:flex;gap:8px;overflow:auto;padding:10px 12px;scrollbar-width:none;border-bottom:1px solid #241633}nav a{white-space:nowrap;text-decoration:none;color:#d9c9ec;background:#160e22;border:1px solid #38214f;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:700}
-main{max-width:760px;margin:auto;padding:18px 14px 50px}.hero{position:relative;overflow:hidden;border:1px solid #63308c;border-radius:25px;padding:24px 20px;background:linear-gradient(135deg,#281044,#120b1e 65%);box-shadow:0 15px 55px #5b16a333}
-.kicker{font-size:10px;letter-spacing:2.5px;color:#d6a9ff;font-weight:900}.hero h1{font-size:clamp(30px,8vw,48px);line-height:1;margin:12px 0}.hero h1 em{font-style:normal;color:#c17aff}.hero p{color:#d2c3df;max-width:480px;font-size:14px;line-height:1.6}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.btn{border:0;border-radius:12px;padding:13px 17px;font-weight:900;cursor:pointer;background:linear-gradient(100deg,#8c39e8,#c14cff);color:white;box-shadow:0 7px 24px #8e35db55}.btn.secondary{background:#1b1226;border:1px solid #704294;box-shadow:none}.btn:active{transform:scale(.98)}
-.hero-orb{position:absolute;width:170px;height:170px;border-radius:50%;right:-55px;top:30px;background:radial-gradient(circle,#c35bff66,transparent 68%);pointer-events:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:#120c1b;border:1px solid var(--line);border-radius:15px;padding:13px 10px;text-align:center}.stat b{display:block;color:#d39aff;font-size:19px}.stat small{color:var(--muted);font-size:10px}
-section{margin-top:27px;scroll-margin-top:105px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}.section-head h2{margin:0;font-size:19px}.section-head small{color:var(--muted);font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile,.panel{background:linear-gradient(145deg,#1b1128,#100b18);border:1px solid var(--line);border-radius:17px;padding:15px}.tile .ico{font-size:23px}.tile h3{font-size:14px;margin:8px 0 5px}.tile p{font-size:11px;line-height:1.5;color:var(--muted);min-height:34px;margin:0 0 12px}.tile button{width:100%;padding:10px;border-radius:10px;background:#251337;color:#e8d5ff;border:1px solid #60368a;font-weight:800}
-.notice{font-size:11px;line-height:1.6;color:#d7c6e6;background:#1a1024;border:1px solid #4b2b65;padding:12px;border-radius:13px;margin-top:12px}
-.fps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fps{padding:15px 5px;text-align:center;background:#170e23;border:1px solid #4b2b65;border-radius:13px;color:white;font-weight:900;font-size:17px}.fps small{display:block;font-size:9px;color:var(--muted);font-weight:500;margin-top:4px}
-.sensi-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #33213f;padding:12px 0;font-size:13px}.sensi-row:last-child{border:0}.sensi-row b{color:#d5a2ff}
-.vip{background:linear-gradient(145deg,#32134d,#150d20);border:1px solid #a64dff;border-radius:20px;padding:20px}.vip h3{font-size:23px;margin:5px 0}.vip ul{padding-left:18px;color:#e1d2ef;font-size:13px;line-height:1.9}.vip .btn{width:100%;margin-top:7px}
-footer{text-align:center;color:#8d7b9e;font-size:10px;padding:30px 10px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#27143a;border:1px solid #9b4dff;color:white;border-radius:12px;padding:12px 16px;font-size:12px;transition:.25s;z-index:9;max-width:90%;text-align:center}#toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}.hero{padding:34px}.fps-grid{grid-template-columns:repeat(5,1fr)}}
+:root{--bg:#08060e;--panel:#151020;--purple:#a855f7;--pink:#d946ef;--muted:#b8a9c9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#42106c 0,transparent 48%),var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{padding:22px 18px 12px;text-align:center}.brand{font-weight:1000;letter-spacing:2px;font-size:clamp(25px,7vw,42px);text-shadow:0 0 18px #a855f7}.brand span{color:#c084fc}
+.logo{width:116px;height:116px;object-fit:cover;border-radius:24px;border:2px solid #a855f7;box-shadow:0 0 28px #8b2be8;margin-bottom:10px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;position:sticky;top:0;background:#090611ed;z-index:2}
+nav a{color:#eee;text-decoration:none;white-space:nowrap;padding:10px 13px;border:1px solid #4c2870;border-radius:12px;font-size:13px}
+main{max-width:850px;margin:auto;padding:12px}.hero,.card{background:linear-gradient(145deg,#1c102b,#100c19);border:1px solid #552a7d;border-radius:20px;padding:22px;margin:12px 0;box-shadow:0 8px 28px #0008}
+h1{font-size:clamp(28px,7vw,48px);line-height:1.05;margin:8px 0 12px}h2{color:#d8b4fe;margin-top:0}.accent{color:#c084fc}.muted{color:var(--muted);line-height:1.55}
+.btn{display:inline-block;background:linear-gradient(90deg,#7e22ce,#c026d3);padding:12px 16px;border-radius:12px;color:white;text-decoration:none;font-weight:bold;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.item{background:#0c0913;border:1px solid #39204e;border-radius:14px;padding:14px;margin:9px 0}
+label{display:block;color:#d8b4fe;margin:12px 0 6px}input{width:100%;padding:12px;border-radius:10px;background:#08060e;color:white;border:1px solid #7141a0}
+footer{text-align:center;color:#8f7da3;padding:30px 12px;font-size:12px}
 </style>
 </head>
 <body>
-<header><div><div class="brand">✦ ALONE <span>OPTIMIZER</span></div><div class="tag">PAINEL GAMER • FREE FIRE</div></div><div class="tag">V. 3.0</div></header>
-<nav><a href="#inicio">Início</a><a href="#otimizacoes">Otimizações</a><a href="#fps">FPS</a><a href="#sensi">Sensi</a><a href="#vip">VIP</a></nav>
+<header>
+<img class="logo" src="logo-alone-optimizer.png" alt="Logo ALONE-OPTIMIZER">
+<div class="brand">ALONE<span>-OPTIMIZER</span></div>
+<p class="muted">SEU DESEMPENHO. SEU CONTROLE.</p>
+</header>
+<nav>
+<a href="#inicio">Início</a><a href="#otimizacoes">Otimizações</a><a href="#fps">FPS</a><a href="#sensi">Sensi</a><a href="#vip">VIP</a>
+</nav>
 <main>
-<section class="hero" id="inicio"><div class="hero-orb"></div><div class="kicker">OTIMIZAÇÃO • DESEMPENHO • CONTROLE</div><h1>JOGUE NO SEU<br><em>MELHOR NÍVEL.</em></h1><p>Seu espaço gamer para preparar o celular, consultar dicas e organizar suas configurações para jogar Free Fire.</p><div class="hero-actions"><button class="btn" onclick="document.querySelector('#otimizacoes').scrollIntoView()">ENTRAR NO PAINEL ↘</button><button class="btn secondary" onclick="installApp()">INSTALAR APP</button></div></section>
-<div class="stats"><div class="stat"><b id="net">—</b><small>CONEXÃO</small></div><div class="stat"><b>ALONE</b><small>EDIÇÃO</small></div><div class="stat"><b>100%</b><small>FOCO GAMER</small></div></div>
-<section id="otimizacoes"><div class="section-head"><h2>⚡ Otimizações</h2><small>Ferramentas e orientações</small></div><div class="grid">
-<div class="tile"><div class="ico">🚀</div><h3>Preparar celular</h3><p>Checklist rápido antes de abrir o jogo.</p><button onclick="checklist()">EXECUTAR</button></div>
-<div class="tile"><div class="ico">🌡️</div><h3>Controle de temperatura</h3><p>Dicas para evitar aquecimento excessivo.</p><button onclick="showTip('Temperatura','Retire a capinha se ela retiver calor, evite jogar carregando e faça pausas. O painel não controla a temperatura física do aparelho.')">ABRIR</button></div>
-<div class="tile"><div class="ico">📶</div><h3>Verificar conexão</h3><p>Consulte o tipo de conexão informado pelo navegador.</p><button onclick="network()">VERIFICAR</button></div>
-<div class="tile"><div class="ico">🧹</div><h3>Limpeza e espaço</h3><p>Orientações para liberar armazenamento com segurança.</p><button onclick="showTip('Limpeza','Apague vídeos e arquivos que não usa, revise downloads e mantenha espaço livre. Não apague dados importantes nem espere que um site limpe o sistema.')">ABRIR</button></div>
-<div class="tile"><div class="ico">🔋</div><h3>Bateria</h3><p>Boas práticas para jogar sem gastar energia à toa.</p><button onclick="showTip('Bateria','Reduza o brilho, feche transmissões desnecessárias e evite jogar enquanto carrega. O site não altera a bateria do iPhone.')">ABRIR</button></div>
-<div class="tile"><div class="ico">🎯</div><h3>Modo foco gamer</h3><p>Ative um lembrete para se preparar antes da partida.</p><button onclick="focusMode()">ATIVAR</button></div>
-</div><div class="notice">ℹ️ As ferramentas deste painel fornecem verificações e orientações. Sites não conseguem limpar a RAM do iPhone, mudar a potência do processador, reduzir o ping por comando ou forçar FPS acima do limite do aparelho/jogo.</div></section>
-<section id="fps"><div class="section-head"><h2>🎮 FPS & Fluidez</h2><small>Escolha uma meta de referência</small></div><div class="fps-grid"><button class="fps" onclick="fps(60)">60<small>FPS</small></button><button class="fps" onclick="fps(90)">90<small>FPS</small></button><button class="fps" onclick="fps(120)">120<small>FPS</small></button><button class="fps" onclick="fps(144)">144<small>FPS</small></button><button class="fps" onclick="fps(240)">240<small>FPS</small></button></div><div class="notice" id="fpsmsg">Selecione uma opção para ver a orientação. A taxa real depende do aparelho, da tela e das opções liberadas pelo jogo.</div></section>
-<section id="sensi"><div class="section-head"><h2>🎯 Central de Sensi</h2><small>Referência ajustável</small></div><div class="panel"><div class="sensi-row"><span>Geral</span><b>Personalizável</b></div><div class="sensi-row"><span>Ponto vermelho</span><b>Personalizável</b></div><div class="sensi-row"><span>Mira 2x</span><b>Personalizável</b></div><div class="sensi-row"><span>Mira 4x</span><b>Personalizável</b></div><div class="sensi-row"><span>Olhadinha</span><b>Personalizável</b></div><p style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:0">Ajuste dentro do próprio Free Fire e teste no treinamento. Não existe sensibilidade universal: depende do aparelho e da sua preferência.</p></div></section>
-<section id="vip"><div class="section-head"><h2>👑 ALONE VIP</h2><small>Área Premium</small></div><div class="vip"><div class="kicker">ACESSO ESPECIAL</div><h3>ALONE <span style="color:#d29bff">PREMIUM</span></h3><p style="color:#d6c4e6;font-size:13px">Uma área reservada para conteúdos e recursos extras do painel.</p><ul><li>Guias avançados de configuração</li><li>Perfis de sensibilidade para testar</li><li>Checklist gamer completo</li><li>Novidades e atualizações do ALONE</li></ul><button class="btn" onclick="showTip('ALONE VIP','A área VIP está demonstrativa. Nenhum plano está à venda e nenhum pagamento é solicitado nesta versão.')">CONHECER VIP</button></div></section>
+<section class="hero" id="inicio">
+<p class="accent"><b>PAINEL GAMER ALONE</b></p>
+<h1>JOGUE NO SEU <span class="accent">MELHOR NÍVEL.</span></h1>
+<p class="muted">Dicas práticas para organizar seu celular, melhorar a experiência de jogo e configurar seus controles.</p>
+<a class="btn" href="#otimizacoes">COMEÇAR AGORA</a>
+</section>
+<section class="card" id="otimizacoes">
+<h2>Otimizações</h2><p class="muted">Checklist para preparar seu aparelho antes de jogar.</p>
+<div class="grid">
+<div class="item"><b>Feche apps desnecessários</b><p class="muted">Encerre aplicativos que não estiver usando.</p></div>
+<div class="item"><b>Confira o armazenamento</b><p class="muted">Mantenha espaço livre para o sistema funcionar bem.</p></div>
+<div class="item"><b>Cuide da temperatura</b><p class="muted">Evite jogar com o aparelho superaquecido.</p></div>
+<div class="item"><b>Conexão estável</b><p class="muted">Prefira uma rede confiável e fique perto do roteador.</p></div>
+</div>
+</section>
+<section class="card" id="fps">
+<h2>FPS & Fluidez</h2><p class="muted">Escolha uma referência compatível com seu aparelho e com as opções do próprio jogo.</p>
+<div class="grid"><div class="item">60 FPS</div><div class="item">90 FPS</div><div class="item">120 FPS</div><div class="item">144 / 240 FPS</div></div>
+<p class="muted">Este painel não desbloqueia FPS nem altera limitações de hardware. A taxa disponível depende do celular e do jogo.</p>
+</section>
+<section class="card" id="sensi">
+<h2>Central de Sensi</h2><p class="muted">Anote suas configurações e ajuste aos poucos conforme sua preferência.</p>
+<label for="geral">Geral</label><input id="geral" type="number" min="0" max="300" placeholder="Digite seu valor">
+<label for="mira">Mira</label><input id="mira" type="number" min="0" max="300" placeholder="Digite seu valor">
+<label for="red">Red Dot</label><input id="red" type="number" min="0" max="300" placeholder="Digite seu valor">
+</section>
+<section class="card" id="vip">
+<h2>Área <span class="accent">VIP</span></h2><p class="muted">Espaço reservado para novidades e conteúdos exclusivos da comunidade ALONE.</p><div class="item"><b>ALONE-OPTIMIZER</b><p class="muted">Área demonstrativa. Nenhum plano ou pagamento está sendo oferecido neste momento.</p></div>
+</section>
 </main>
-<footer>✦ ALONE OPTIMIZER • PAINEL GAMER<br>Ferramentas informativas para iPhone e Android.</footer>
-<div id="toast"></div>
+<footer>© ALONE-OPTIMIZER · Projeto independente</footer>
 <script>
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
-function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),3200)}
-function showTip(t,m){toast(t+': '+m)}
-function checklist(){showTip('Checklist','Ative Não Perturbe, feche apps que não usa, confira a conexão, reduza o brilho se necessário e deixe o aparelho respirar.')}
-function network(){let c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;let v=c?(c.effectiveType||c.type||'Conexão detectada'):'Informação não disponível';document.getElementById('net').textContent=v.toUpperCase();showTip('Conexão',v+'. Isso não mede ping do Free Fire.')}
-function focusMode(){try{if('Notification'in window&&Notification.permission==='granted')new Notification('ALONE OPTIMIZER',{body:'Prepare seu celular e bora jogar!'});else if('Notification'in window)Notification.requestPermission().then(()=>toast('Permissão de lembrete: '+Notification.permission));else toast('Ative o modo foco/Não Perturbe nas configurações do celular.')}catch(e){toast('Ative Não Perturbe antes de jogar.')}}
-function fps(n){document.getElementById('fpsmsg').textContent='Meta selecionada: '+n+' FPS. Isso é apenas uma referência; o painel não consegue desbloquear nem travar FPS. Use somente opções suportadas pelo seu aparelho e pelo Free Fire.'}
-async function installApp(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}else toast('No iPhone: Safari → Compartilhar → Adicionar à Tela de Início.')}
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-network();
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
 </script>
 </body></html>
